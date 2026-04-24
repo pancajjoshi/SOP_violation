@@ -1,0 +1,46 @@
+version: '3.8'
+services:
+  api-gateway:
+    # ... existing configuration ...
+  
+  user-service:
+    # ... existing configuration ...
+  
+  rule-service:
+    # ... existing configuration ...
+  
+  file-service:
+    # ... existing configuration ...
+  
+  corpus-service:
+    # ... existing configuration ...
+  
+  detection-engine:
+    # ... existing configuration ...
+  
+  dashboard-service:
+    # ... existing configuration ...
+  
+  reporting-service:
+    # ... existing configuration ...
+  
+  notification-service:
+    # ... existing configuration ...
+  
+  audit-service:
+    # ... existing configuration ...
+  
+  monitoring-service:
+    build:
+      context: ./monitoring-service
+      dockerfile: src/Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      - PORT=8000
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

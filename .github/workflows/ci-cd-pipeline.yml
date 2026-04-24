@@ -1,0 +1,86 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [corpus-service, user-service, rule-service, file-service, detection-engine]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+      
+    - name: Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+        
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r ${{ matrix.service }}/src/requirements.txt
+      
+    - name: Run unit tests
+      run: |
+        cd ${{ matrix.service }}
+        python -m pytest tests/ -v
+      
+    - name: Build Docker image
+      run: |
+        cd ${{ matrix.service }}
+        docker build -t mycompany/${{ matrix.service }}:latest -f src/Dockerfile .
+      
+    - name: Run security scan
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: mycompany/${{ matrix.service }}:latest
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+        
+    - name: Upload Trivy scan results
+      uses: github/codeql-action/upload-sarif@v2
+      if: always()
+      with:
+        sarif_file: 'trivy-results.sarif'
+        
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Deploy to staging
+      run: |
+        echo "Deploying to staging environment"
+        # Add deployment commands here
+        
+    - name: Run integration tests
+      run: |
+        echo "Running integration tests against staging"
+        # Add integration test commands here
+        
+    - name: Deploy to production
+      run: |
+        echo "Deploying to production environment"
+        # Add production deployment commands here
+      
+    - name: Send notification
+      run: |
+        echo "Deployment completed successfully"
+        # Add notification commands here

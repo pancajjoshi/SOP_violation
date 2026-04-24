@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: corpus-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/corpusdb
+    username: ${DB_USERNAME:corpus_user}
+    password: ${DB_PASSWORD:corpus_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI:http://localhost:9090/auth/realms/compliance}
+
+logging:
+  level:
+    com.company.corpus: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
