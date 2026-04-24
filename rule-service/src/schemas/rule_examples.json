@@ -1,0 +1,66 @@
+{
+  "simple_rule": {
+    "name": "High Value Transaction Check",
+    "description": "Flag transactions over $10,000",
+    "enabled": true,
+    "conditions": {
+      "operator": "and",
+      "conditions": [
+        {
+          "field": "amount",
+          "operator": "greater_than",
+          "value": 10000
+        }
+      ]
+    },
+    "actions": [
+      {
+        "type": "flag",
+        "parameters": {
+          "reason": "High value transaction detected"
+        }
+      },
+      {
+        "type": "notify",
+        "parameters": {
+          "recipients": ["compliance@example.com"]
+        }
+      }
+    ],
+    "severity": 3,
+    "tags": ["financial", "aml"]
+  },
+  "complex_rule": {
+    "name": "Restricted Country Transaction Block",
+    "description": "Block transactions to/from restricted countries",
+    "enabled": true,
+    "conditions": {
+      "operator": "or",
+      "conditions": [
+        {
+          "field": "origin_country",
+          "operator": "in_list",
+          "value": ["KP", "IR", "SY"]
+        },
+        {
+          "field": "destination_country",
+          "operator": "in_list",
+          "value": ["KP", "IR", "SY"]
+        }
+      ]
+    },
+    "actions": [
+      {
+        "type": "block",
+        "parameters": {
+          "reason": "Transaction to/from restricted country"
+        }
+      },
+      {
+        "type": "log"
+      }
+    ],
+    "severity": 5,
+    "tags": ["compliance", "sanctions"]
+  }
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compliance Violation Alert</title>
+</head>
+<body>
+    <h2>Compliance Violation Detected</h2>
+    <p>A compliance violation has been detected in your uploaded file.</p>
+    
+    <h3>Violation Details:</h3>
+    <ul>
+        <li><strong>File:</strong> {{ filename }}</li>
+        <li><strong>Rule:</strong> {{ rule_name }}</li>
+        <li><strong>Description:</strong> {{ description }}</li>
+        <li><strong>Severity:</strong> {{ severity }}</li>
+        <li><strong>Field:</strong> {{ field_name }} = {{ field_value }}</li>
+    </ul>
+    
+    <p>Please review this violation in the compliance dashboard.</p>
+    
+    <p>Best regards,<br/>
+    Compliance Team</p>
+</body>
+</html>
